@@ -84,4 +84,35 @@ For the next stage, we move on to data analysis using the RFIDler menu. [TO BE C
 
 Now let's do the same for FSK and PSK...
 
+Repeating the process for another tag, we get:
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step1.png" alt="RFIDler plot - mystery tag 2 step1" width="1024px"/>
+
+Now this looks like FSK, but it's not very well defined. There's not a huge amount of difference between the pulse sizes, so this is likely to cause demodulation problems. This can be caused by using the wrong frequency of carrier (e.g. 125KHz instead of 134KHz), but is more likely to be a simple positioning problem. The coils need to be closely coupled, but sometimes 'over-coupling' can cause as much of a problem as 'under-coupling', so try moving the tag around on the coil and/or standing it away a few millimetres on a block of plastic or some other non-conductive material. You should be able to achieve something more like:
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step2.png" alt="RFIDler plot - mystery tag 2 step2" width="1024px"/> 
+
+This is pretty perfect, and we can see well defined thick and thin pulses, so demodulation should work fine.
+
+Again, we need to also determine the Bit Period so we can start demodulating. From experience, we know that it's likely to be 50 Field Clocks as that is the standard for FSK1 and FSK2, as well as what HID use, which is probably the most common FSK tag you'll find.
+
+`rfidler.py /dev/RFIDler 'set tag fskraw' 'potset h ' 'set rate 50' plot 500`
+
+Note that we've changed it to FSKRAW even though we're not actually demodulating, but we do this in order to see that the Bit Period alignment is correct. Again, we would expect to see the period overlap the transition between large and small pulses at about the mid-point, and not to drift. We've only read 500 samples again as FSK is a very 'busy' graph, so at this stage it's easier to check with more room on the screen, but you can read more samples to be absolutely sure once you think you've got the parameters right.
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step3.png" alt="RFIDler plot - mystery tag 2 step3" width="1024px"/>
+
+This is looking pretty good - we can see our Reader Logic is mirroring the thick/thin spikes quite well, but looking closely there is a problem: about mid-way between samples 400 and 500 two spikes have merged together in the Reader Logic output. This is because the gap at the pot setting we used wasn't quite big enough to be detected (there is a small hardware delay in the detection circuit), so we must correct this by moving the detection point higher up:
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step4.png" alt="RFIDler plot - mystery tag 2 step4" width="1024px"/>
+
+and now we only have good signal so should have no problems demodulating.
+
+Finally, in the case of FSK, we also need to know the sub-carrier frequencies for the 0 and 1 signals. This can be easily calculated by counting the spikes for each type. In this case we have 5 fat and 6 or 7 thin. We know the Bit Period is 50, so all we need to do is divide 50 by the number of spikes and that will give us approximately the sub-carriers. I say approximately because it may not work out to an exact number, but it will be close enough that you can make an educated guess. In this case 50 / 5 is 10 and 50 / 6 is 8.3 and 50 / 7 is 7.1. FSK1 has sub-carriers of 10 and 5, whereas FSK2 has sub-carriers of 10 and 8 so clearly this is FSK2. Job done:
+
+* Modulation Scheme: FSK2
+* Sub-Modulation: Unknown
+* Bit Period: FC * 50
+* Sub-carrier 0: FC * 8
+* Sub-carrier 1: FC * 10
 
