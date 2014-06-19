@@ -86,6 +86,8 @@ Now let's do the same for FSK and PSK...
 
 Repeating the process for another tag, we get:
 
+`rfidler.py /dev/RFIDler 'set tag askraw' 'potset h 255' plot 500`
+
 <img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step1.png" alt="RFIDler plot - mystery tag 2 step1" width="1024px"/>
 
 Now this looks like FSK, but it's not very well defined. There's not a huge amount of difference between the pulse sizes, so this is likely to cause demodulation problems. This can be caused by using the wrong frequency of carrier (e.g. 125KHz instead of 134KHz), but is more likely to be a simple positioning problem. The coils need to be closely coupled, but sometimes 'over-coupling' can cause as much of a problem as 'under-coupling', so try moving the tag around on the coil and/or standing it away a few millimetres on a block of plastic or some other non-conductive material. You should be able to achieve something more like:
@@ -96,13 +98,16 @@ This is pretty perfect, and we can see well defined thick and thin pulses, so de
 
 Again, we need to also determine the Bit Period so we can start demodulating. From experience, we know that it's likely to be 50 Field Clocks as that is the standard for FSK1 and FSK2, as well as what HID use, which is probably the most common FSK tag you'll find.
 
-`rfidler.py /dev/RFIDler 'set tag fskraw' 'potset h ' 'set rate 50' plot 500`
+`rfidler.py /dev/RFIDler 'set tag fskraw' 'potset h 100' 'set rate 50' plot 500`
 
-Note that we've changed it to FSKRAW even though we're not actually demodulating, but we do this in order to see that the Bit Period alignment is correct. Again, we would expect to see the period overlap the transition between large and small pulses at about the mid-point, and not to drift. We've only read 500 samples again as FSK is a very 'busy' graph, so at this stage it's easier to check with more room on the screen, but you can read more samples to be absolutely sure once you think you've got the parameters right.
 
 <img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step3.png" alt="RFIDler plot - mystery tag 2 step3" width="1024px"/>
 
+Note that we've changed it to FSKRAW even though we're not actually demodulating, but we do this in order to see that the Bit Period alignment is correct. Again, we would expect to see the period overlap the transition between large and small pulses at about the mid-point, and not to drift. We've only read 500 samples again as FSK is a very 'busy' graph, so at this stage it's easier to check with more room on the screen, but you can read more samples to be absolutely sure once you think you've got the parameters right.
+
 This is looking pretty good - we can see our Reader Logic is mirroring the thick/thin spikes quite well, but looking closely there is a problem: about mid-way between samples 400 and 500 two spikes have merged together in the Reader Logic output. This is because the gap at the pot setting we used wasn't quite big enough to be detected (there is a small hardware delay in the detection circuit), so we must correct this by moving the detection point higher up:
+
+`rfidler.py /dev/RFIDler 'set tag fskraw' 'potset h 110' 'set rate 50' plot 500`
 
 <img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag2_step4.png" alt="RFIDler plot - mystery tag 2 step4" width="1024px"/>
 
@@ -116,3 +121,30 @@ Finally, in the case of FSK, we also need to know the sub-carrier frequencies fo
 * Sub-carrier 0: FC * 8
 * Sub-carrier 1: FC * 10
 
+And finally, let's look at a PSK tag.
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag3_step1.png" alt="RFIDler plot - mystery tag 3 step1" width="1024px"/>
+
+This is instantly recognisable as PSK, so all we need to do is figure out the Bit Period. Again, we can simply guess:
+
+`rfidler.py /dev/RFIDler 'set tag psk1raw' 'potset h 150' 'potset l 100'  'set rate 16' plot 500`
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag3_step2.png" alt="RFIDler plot - mystery tag 3 step2" width="1024px"/>
+
+Note that in this case we've set both the High and Low Pots as we need the Reader Logic to capture both the UP and DOWN spikes. The High pot captures anything that goes above it, and the Low anything that goes below it.
+
+The way PSK demodulation works is that whenever a spike is encountered the bit value changes. If a Bit Period passes with no spike then the current bit value is repeated. The way we calculate the Bit Period is to look for the smallest gap between two spikes. This will be a 0 followed immediately by a 1, or vice-versa. You may need to look at a larger sample set to be sure, but having done so I can see that we have once again made our period too small. Looking above the 100 sample mark, the pink stripe exactly cuts the gap in half. PSK timing is such that the Bit Period should start pretty much where the spike starts, and you can see from the green trace that it is detected almost immediately. On the plus side, the green traces occur for all the UP and DOWN spikes, so we know data capture is good. All we need to do is fix the data rate and we're done:
+
+`rfidler.py /dev/RFIDler 'set tag psk1raw' 'potset h 150' 'potset l 100'  'set rate 32' plot 500`
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag3_step3.png" alt="RFIDler plot - mystery tag 3 step3" width="1024px"/>
+
+and now we have our pink stripes exactly filling the smallest gaps, so we're good:
+
+* Modulation Scheme: PSK
+* Sub-Modulation: Unknown
+* Bit Period: FC * 32
+
+PSK comes in various varieties, but again, there is no easy way to tell them apart until we start demodulation.
+
+Which is what we'll do next...
