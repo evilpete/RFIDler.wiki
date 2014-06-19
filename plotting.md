@@ -10,19 +10,19 @@ These formats are described in detail elsewhere [to be copied across from kickst
 
 ## ASK
 
-![RFIDler ASK Plot](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_ask_recognition.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_ask_recognition.png" alt="RFIDler ASK Plot" width="1024px"/>
 
 ASK has the appearance of a simple square wave. Sub-formats such as Manchester and Bi-Phase can be applied to ASK (and, indeed, any modulation scheme).
 
 ## FSK
 
- ![RFIDler ASK Plot](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_fsk_recognition.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_fsk_recognition.png" alt="RFIDler FSK Plot" width="1024px"/>
 
 FSK distinguishes itself by having two different wave sizes, and peak counts. In this image, we can see the two central groups of 5 and 7 peaks, representing a 0 and a 1. The larger groups represent two or more of the same digit.
 
 ## PSK
 
-![RFIDler ASK Plot](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_psk_recognition.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_psk_recognition.png" alt="RFIDler PSK Plot" width="1024px"/>
 
 PSK has a central 'bar' of data, with individual spikes alternately issuing up or down.
 
@@ -42,7 +42,7 @@ Setting the High Pot prevents the digital logic circuit from detecting any data 
 
 So, placing our mystery tag on the coil, we get:
 
-![RFIDler plot - mystery tag step1](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_mystery_tag_step1.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag_step1.png" alt="RFIDler plot - mystery tag step1" width="1024px"/>
 
 This is clearly ASK. We will determine later if it is also Manchester or Bi-Phase.
 
@@ -54,7 +54,7 @@ For now we can simply take a guess at a rate (we will add measuring tools in due
 
 This time we've set the High Pot to somewhere near the middle of the spike in order to detect the data, as well as asking for a larger sample group so we have more data to check our bit period against:
 
-![RFIDler plot - mystery tag step1](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_mystery_tag_step2.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag_step2.png" alt="RFIDler plot - mystery tag step2" width="1024px"/>
 
 This shows us some interesting things:
 
@@ -70,7 +70,7 @@ Note that the pink stripes are an exact match in size for the smallest of the tw
 
  `rfidler.py /dev/RFIDler 'set tag askraw' 'potset h 75' 'set rate 32' plot 2000`
 
-![RFIDler plot - mystery tag step1](https://github.com/ApertureLabsLtd/RFIDler/blob/master/python/example-plots/rfidler_plot_mystery_tag_step3.png)
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_mystery_tag_step3.png" alt="RFIDler plot - mystery tag step3" width="1024px"/>
 
 Now we can see that the pink strip almost exactly overlays some of the pairs of smaller waveforms. For example, just to the left of the 500 sample mark. Also, most importantly, it does not go out of sync as we see the same effect on the far right at the 2000 sample mark.
 
