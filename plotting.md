@@ -113,7 +113,7 @@ This is looking pretty good - we can see our Reader Logic is mirroring the thick
 
 and now we only have good signal so should have no problems demodulating.
 
-Finally, in the case of FSK, we also need to know the sub-carrier frequencies for the 0 and 1 signals. This can be easily calculated by counting the spikes for each type. In this case we have 5 fat and 6 or 7 thin. We know the Bit Period is 50, so all we need to do is divide 50 by the number of spikes and that will give us approximately the sub-carriers. I say approximately because it may not work out to an exact number, but it will be close enough that you can make an educated guess. In this case 50 / 5 is 10 and 50 / 6 is 8.3 and 50 / 7 is 7.1. FSK1 has sub-carriers of 10 and 5, whereas FSK2 has sub-carriers of 10 and 8 so clearly this is FSK2. Job done:
+In the case of FSK, we also need to know the sub-carrier frequencies for the 0 and 1 signals. This can be easily calculated by counting the spikes for each type. In this case we have 5 fat and 6 or 7 thin. We know the Bit Period is 50, so all we need to do is divide 50 by the number of spikes and that will give us approximately the sub-carriers. I say approximately because it may not work out to an exact number, but it will be close enough that you can make an educated guess. In this case 50 / 5 is 10 and 50 / 6 is 8.3 and 50 / 7 is 7.1. FSK1 has sub-carriers of 10 and 5, whereas FSK2 has sub-carriers of 10 and 8 so clearly this is FSK2. Job done:
 
 * Modulation Scheme: FSK2
 * Sub-Modulation: Unknown
@@ -147,4 +147,34 @@ and now we have our pink stripes exactly filling the smallest gaps, so we're goo
 
 PSK comes in various varieties, but again, there is no easy way to tell them apart until we start demodulation.
 
-Which is what we'll do next...
+## Frequency
+
+There is one more thing we can do nicely with aid of visualisation, and that is to check the frequency. Most tags operate at 125KHz or 134.2KHz, but how do you tell which?
+
+The difference between tags operating at different frequencies is that their coils are tuned specifically to the frequency they want to operate at. This means that the signals we get will be 'cleaner' the closer we get to the tuned frequency. Our coil is tuned to a particular fixed frequency, but we can still adjust the carrier to try to match that of the tag, and that should make a noticeable difference. For example, HID Prox tags are widely reported to operate in the 125KHz range, and this is how one looks if we energise it at that frequency:
+
+`rfidler.py /dev/RFIDler 'set tag askraw' 'potset h 255' plot 500`
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_hid_prox_125khz.png" alt="RFIDler plot - HID Prox 125KHz" width="1024px"/>
+
+However, look at it when we energise at 134.2KHz:
+
+`rfidler.py /dev/RFIDler 'set tag askraw' 'potset h 255' 'set fc 745' plot 500`
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_hid_prox_134khz.png" alt="RFIDler plot - HID Prox 134.2KHz" width="1024px"/>
+
+Notice that the fat spikes have got fatter, and the thin spikes thinner? In other words we have much better definition and consequently will have a much better chance of reading the data. The conclusion, therefore, is that HID Prox tags are actually 134.2KHz and not 125KHz.
+
+The command to change the clock frequency on RFIDler was 'set fc 745' which is changing the Frame Clock period in 1/100 microseconds of the carrier. The calculation for any frequency is simply to divide 1 by the frequency - e.g. 1 / 134200 = 0.00000745
+
+Similarly, but conversely, here is an EM4x02 at 125KHz:
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_em4x02_125khz.png" alt="RFIDler plot - EM4x02 125KHz" width="1024px"/>
+
+and at 134.2KHz:
+
+<img src="https://raw.githubusercontent.com/ApertureLabsLtd/RFIDler/master/python/example-plots/rfidler_plot_em4x02_134khz.png" alt="RFIDler plot - EM4x02 134.2KHz" width="1024px"/>
+
+and here we can see that the 134.2KHz read is somewhat 'ragged', so the conclusion is that EM4x02 is a 125KHz tag.
+
+
