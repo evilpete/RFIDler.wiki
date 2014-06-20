@@ -23,4 +23,4 @@ Its extremely flexible and modular software design allows new tag types to be ea
 **RFIDler** was created by [Aperture Labs Ltd.](http://aperturelabs.com) as a [Kickstarter](https://www.kickstarter.com/projects/1708444109/rfidler-a-software-defined-rfid-reader-writer-emul/) project.
 
 # How?
-The user manual lives here:
+The user manual lives here: [How](https://github.com/ApertureLabsLtd/RFIDler/wiki/How)
