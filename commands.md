@@ -7,7 +7,7 @@
 Sample raw coil ([N]o local clock) & output in XML (HEX)
 </ul>
 
-**APDU** *<CLA+INS+P1+P2[+LC+DATA][+LE]>*
+**APDU** *CLA+INS+P1+P2[+LC+DATA][+LE]*
 <ul>
     Transmit (HEX) ISO-7816-4 APDU to SmartCard. Return is [DATA]+<SW1>+<SW2>
 </ul>
@@ -18,10 +18,23 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Switch to API mode
 </ul>
 
-**ASK** <HEX UID> <FC> <RATE> <REPEAT>
+**ASK** *hex uid* *fc* *rate* *repeat*
 <ul>
     Emulate ASK, Field Clock in uS/100, Data Rate in RF
 </ul>
+
+
+<details><summary>RAW Emulation examples</summary>
+
+EM4X02 ID '0000DC4420'
+    SET MAN ON
+    ASK FF800006F0949406 800 64 20
+
+Unique ID '0DEADBEEF0'
+    SET MAN ON
+    ASK FFDC0A7EEEF783C0 800 64 20
+
+</details>
 
 **ATR**
 <ul>
@@ -53,7 +66,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Auto-Detect TAG type
 </ul>
 
-**BINTOHEX** <BIN>
+**BINTOHEX** *BIN*
 <ul>
     Show BINARY as HEX string
 </ul>
@@ -68,7 +81,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Switch to CLI mode
 </ul>
 
-**COIL** <HIGH|LOW>
+**COIL** *HIGH|LOW*
 <ul>
     Set emulator coil output HIGH/LOW
 </ul>
@@ -78,22 +91,22 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show current NVM config
 </ul>
 
-**CONVERT** <TAGTYPE>
+**CONVERT** *TAGTYPE*
 <ul>
     Convert VTAG to TAGTYPE
 </ul>
 
-**CLOCKH** <HZ>
+**CLOCKH** *HZ*
 <ul>
     Enable H/W TOGGLE CLOCK (timings in Hz, max 250,000)
 </ul>
 
-**CLOCKP** <PW> <PERIOD>
+**CLOCKP** *PW* *PERIOD*
 <ul>
     Enable H/W PWM CLOCK (timings in uS/100, max 53,687,091)
 </ul>
 
-**CLOCKT** <PERIOD>
+**CLOCKT** *PERIOD*
 <ul>
     Enable H/W TOGGLE CLOCK (timings in uS/100, max 53,687,091)
 </ul>
@@ -113,12 +126,12 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Toggle DEBUG line state (no argument to SHOW current states)
 </ul>
 
-**DEBUGOFF** <0-4>
+**DEBUGOFF** *0-4*
 <ul>
     DEBUG off (LOW) (0 for ALL)
 </ul>
 
-**DEBUGON** <0-4>
+**DEBUGON** *0-4*
 <ul>
     DEBUG on (HIGH) (0 for ALL)
 </ul>
@@ -128,17 +141,17 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Detect external clock with READER coil
 </ul>
 
-**DOOR** <CLOSE|OPEN>
+**DOOR** *CLOSE|OPEN*
 <ul>
     Close or Open DOOR RELAY
 </ul>
 
-**DUMP** <START BLOCK> [END BLOCK]
+**DUMP** *START BLOCK* [END BLOCK]
 <ul>
     Read and view data block(s) (may require auth/login)
 </ul>
 
-**EMU** <UID>
+**EMU** *UID*
 <ul>
     One-shot emulate UID with current TAG config
 </ul>
@@ -148,7 +161,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Continuously emulate VTAG [optionally in the BackGround]
 </ul>
 
-**ENCODE** <UID> [TAGTYPE]
+**ENCODE** *UID* [TAGTYPE]
 <ul>
     Show raw HEX UID or create VTAG for encoded UID
 </ul>
@@ -181,12 +194,12 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show HEX as BINARY string
 </ul>
 
-**HITAG2-CRACK** <NR/PRN> <AR/SECRET>
+**HITAG2-CRACK** *NR/PRN* *AR/SECRET*
 <ul>
     Crack HiTag2 card crypto (SNIFF-PWM first)
 </ul>
 
-**HITAG2-KEYSTREAM** <NR/PRN> <AR/SECRET>
+**HITAG2-KEYSTREAM** *NR/PRN* *AR/SECRET*
 <ul>
     Retrieve HiTag2 card crypto keystream (SNIFF-PWM first)
 </ul>
@@ -216,17 +229,17 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Load config from NVM
 </ul>
 
-**LED** <1-6>
+**LED** *1-6*
 <ul>
     Toggle LED
 </ul>
 
-**LEDOFF** <0-6>
+**LEDOFF** *0-6*
 <ul>
     LED off (0 for ALL)
 </ul>
 
-**LEDON** <0-6>
+**LEDON** *0-6*
 <ul>
     LED on (0 for ALL)
 </ul>
@@ -251,22 +264,22 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show POT wiper settings
 </ul>
 
-**POTINC** <H|L> <1-255>
+**POTINC** *H|L* *1-255*
 <ul>
     Increment POT
 </ul>
 
-**POTDEC** <H|L> <1-255>
+**POTDEC** *H|L* *1-255*
 <ul>
     Decrement POT
 </ul>
 
-**POTSET**[V][NV] <H|L> <0-255>
+**POTSET**[V][NV] *H|L* *0-255*
 <ul>
     Set [Volts][Non Volatile] POT wiper
 </ul>
 
-**PSK1** <HEX UID> <FC> <RATE> <SUB> <REPEAT>
+**PSK1** *HEX UID* *FC* *RATE* *SUB* *REPEAT*
 <ul>
     Emulate PSK1,
     Field Clock in uS/100,
@@ -274,12 +287,12 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Sub Carrier in RF
 </ul>
 
-**PWM** <FC> <SLEEP> <WAKE> <PW0> <PW1> <GAP> <TXRX> <RXTX>
+**PWM** *FC* *SLEEP* *WAKE* *PW0* *PW1* *GAP* *TXRX* *RXTX*
 <ul>
     Set PWM parameters for RWD commands, Field Clock in uS/100, timings in FCs
 </ul>
 
-**READ** <START BLOCK> [END BLOCK]
+**READ** *START BLOCK* [END BLOCK]
 <ul>
     Read and store data block(s) (may require auth/login)
 </ul>
@@ -299,7 +312,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show Real Time Clock
 </ul>
 
-**RWD** <BINARY>
+**RWD** *BINARY*
 <ul>
     Send binary command/data
 </ul>
@@ -314,77 +327,94 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Send SELECT command
 </ul>
 
-**SET BIPHASE** <ON|OFF>
+**SET BIPHASE** *ON|OFF*
 <ul>
     Set BiPhase encoding
 </ul>
 
-**SET BITS** <BITS>
+**SET BITS** *BITS*
 <ul>
     Set number of data bits
 </ul>
 
-**SET FC** <PERIOD>
+**SET FC** *PERIOD*
 <ul>
     Set Field Clock in uS/100
 </ul>
 
-**SET INVERT** <ON|OFF>
+**SET INVERT** *ON|OFF*
 <ul>
     Set data inversion
 </ul>
 
-**SET MANCHESTER** <ON|OFF>
+**SET MANCHESTER** *ON|OFF*
 <ul>
     Set Manchester encoding
 </ul>
 
-**SET MOD** <ASK|FSK|PSK1>
+**SET MOD** *ASK|FSK|PSK1*
 <ul>
     Set modulation scheme
 </ul>
 
-**SET PSK** <QUALITY>
+**SET PSK** *QUALITY*
 <ul>
     Set minimum PSK pulse width in uS
 </ul>
 
-**SET RATE** <RATE>
+**SET RATE** *RATE*
 <ul>
     Set Data Rate in RF (FC/bit)
 </ul>
 
-**SET REPEAT** <REPEAT>
+**SET REPEAT** *REPEAT*
 <ul>
     Set emulation transmission repetitions
 </ul>
 
-**SET SUB0** <RATE>
+**SET SUB0** *RATE*
 <ul>
     Set Sub Carrier 0 data rate in RF (FC/bit)
 </ul>
 
-**SET SUB1** <RATE>
+**SET SUB1** *RATE*
 <ul>
     Set Sub Carrier 1 data rate in RF (FC/bit)
 </ul>
 
-**SET SYNCBITS** <BITS>
+**SET SYNCBITS** *BITS*
 <ul>
     Set number of SYNC bits
 </ul>
 
-**SET SYNC<0-3>** <HEX>
+**SET SYNC*0-3*** *HEX*
 <ul>
     Set SYNC byte 0-3
 </ul>
 
-**SET TAG** <TYPE>
+**SET TAG** *TYPE*
 <ul>
     Set parameters appropriate for TAG TYPE
 </ul>
 
-**SET VTAG** <TYPE>
+<details><summary>TAG Emulation examples</summary>
+
+EM4X02 ID 'ABCDE12345':
+    SET TAG EM4X02
+    EMU ABCDE12345
+
+Unique ID '00CAFEF00D'
+    SET TAG UNIQUE
+    EMU 00CAFEF00D
+
+HID Prox26 Site Code 254 ID 00666
+    SET TAG HID26
+    EMU 25400666
+
+</details>
+
+
+**SET VTAG** *TYPE*
 <ul>
     Set Virtual TAG TYPE
 </ul>
@@ -399,7 +429,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Sniff PWM on external clock with READER coil. Values in uS (default 12/0/0).
 </ul>
 
-**SNIFF-PWM** <C|S|L>
+**SNIFF-PWM** *C|S|L*
 <ul>
     Sniff PWM (HiTag2 mode) to NVRAM - CLEAR, STORE, LIST
 </ul>
@@ -449,7 +479,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Wiegand loopback test
 </ul>
 
-**TEST-WIEGAND-READ** <DEBUG PIN>
+**TEST-WIEGAND-READ** *DEBUG PIN*
 <ul>
     Wiegand reader test (triggers with DEBUG_PIN_X)
 </ul>
@@ -459,7 +489,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Reset TAG's config block to default
 </ul>
 
-**TRISTATE** <ON|OFF>
+**TRISTATE** *ON|OFF*
 <ul>
     Switch reader circuit tri-state ON/OFF
 </ul>
@@ -484,7 +514,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show contents of Virtual TAG
 </ul>
 
-**VWRITE** <BLOCK> <HEX DATA>
+**VWRITE** *block* *hex data*
 <ul>
     Write VTAG data block(s)
 </ul>
@@ -494,7 +524,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Learn Wiegand input timings
 </ul>
 
-**WIEGAND-OUT** <OFF|ON>
+**WIEGAND-OUT** *OFF|ON*
 <ul>
     Set Wiegand output OFF or ON
 </ul>
@@ -504,7 +534,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Read Wiegand input
 </ul>
 
-**WIEGAND-WRITE** <BINARY>
+**WIEGAND-WRITE** *binary*
 <ul>
     Send Wiegand output
 </ul>
@@ -514,7 +544,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Wipe NVM
 </ul>
 
-**WRITE** <BLOCK> <HEX DATA>
+**WRITE** *block* *hex data*
 <ul>
     Write data block (may require login/auth)
 </ul>
