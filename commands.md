@@ -1,61 +1,94 @@
-# Commands
+# Commands #
 
 
 
 **ANALOGUE[N]** *<# OF SAMPLES>*
-    Sample raw coil ([N]o local clock) & output in XML (HEX)
-
+<ul>
+Sample raw coil ([N]o local clock) & output in XML (HEX)
+</ul>
 
 **APDU** *<CLA+INS+P1+P2[+LC+DATA][+LE]>*
     Transmit (HEX) ISO-7816-4 APDU to SmartCard. Return is [DATA]+<SW1>+<SW2>
 
 **API**
+<ul>
     Switch to API mode
+</ul>
 
 **ASK** <HEX UID> <FC> <RATE> <REPEAT>
-    Emulate ASK, Field Clock in uS/100, Data Rate in RF/n
+<ul>
+    Emulate ASK, Field Clock in uS/100, Data Rate in RF
+</ul>
 
 **ATR**
+<ul>
     Get Answer To Reset from SmartCard
+</ul>
 
 **AUTH** [HEX KEY] [BLOCK]
+<ul>
     Authenticate in CRYPTO mode
+</ul>
 
 **AUTOPOT** 
+<ul>
     Auto-Detect ideal POT setting(s)
+</ul>
 
 **AUTORATE**
+<ul>
     Auto-Detect data rate
+</ul>
 
 **AUTORUN** [OFF | COMMAND [ARGS]]
+<ul>
     Set/Show startup command
+</ul>
 
 **AUTOTAG**
+<ul>
     Auto-Detect TAG type
+</ul>
 
 **BINTOHEX** <BIN>
+<ul>
     Show BINARY as HEX string
+</ul>
 
 **BL**
+<ul>
     Reboot in BOOTLOADER mode
+</ul>
 
 **CLI**
+<ul>
     Switch to CLI mode
+</ul>
 
 **COIL** <HIGH|LOW>
+<ul>
     Set emulator coil output HIGH/LOW
+</ul>
 
 **CONFIG**
+<ul>
     Show current NVM config
+</ul>
 
 **CONVERT** <TAGTYPE>
+<ul>
     Convert VTAG to TAGTYPE
+</ul>
 
 **CLOCKH** <HZ>
+<ul>
     Enable H/W TOGGLE CLOCK (timings in Hz, max 250,000)
+</ul>
 
 **CLOCKP** <PW> <PERIOD>
+<ul>
     Enable H/W PWM CLOCK (timings in uS/100, max 53,687,091)
+</ul>
 
 **CLOCKT** <PERIOD>
     Enable H/W TOGGLE CLOCK (timings in uS/100, max 53,687,091)
