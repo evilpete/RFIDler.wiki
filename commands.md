@@ -8,7 +8,10 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
 </ul>
 
 **APDU** *<CLA+INS+P1+P2[+LC+DATA][+LE]>*
+<ul>
     Transmit (HEX) ISO-7816-4 APDU to SmartCard. Return is [DATA]+<SW1>+<SW2>
+</ul>
+
 
 **API**
 <ul>
@@ -155,12 +158,12 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show some emulation examples
 </ul>
 
-**FSK** <HEX UID> <FC> <RATE> <SUB0> <SUB1> <REPEAT>
+**FSK** *HEX UID* *FC* *RATE* *SUB0* *SUB1* *REPEAT*
 <ul>
-   Emulate FSK,
-   Field Clock in uS/100,
-   Data Rate in RF/n,
-   Sub Carriers 0/1 in RF
+   Emulate FSK,<br>
+   Field Clock in uS/100,<br>
+   Data Rate in RF,<br>
+   Sub Carriers 0/1 in RF<br>
 </ul>
 
 **FREQUENCY**
@@ -173,7 +176,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
     Show this help
 </ul>
 
-**HEXTOBIN** <HEX>
+**HEXTOBIN** *HEX*
 <ul>
     Show HEX as BINARY string
 </ul>
@@ -267,7 +270,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
 <ul>
     Emulate PSK1,
     Field Clock in uS/100,
-    Data Rate in RF/n,
+    Data Rate in RF,
     Sub Carrier in RF
 </ul>
 
@@ -348,7 +351,7 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
 
 **SET RATE** <RATE>
 <ul>
-    Set Data Rate in RF/n (FC/bit)
+    Set Data Rate in RF (FC/bit)
 </ul>
 
 **SET REPEAT** <REPEAT>
@@ -358,12 +361,12 @@ Sample raw coil ([N]o local clock) & output in XML (HEX)
 
 **SET SUB0** <RATE>
 <ul>
-    Set Sub Carrier 0 data rate in RF/n (FC/bit)
+    Set Sub Carrier 0 data rate in RF (FC/bit)
 </ul>
 
 **SET SUB1** <RATE>
 <ul>
-    Set Sub Carrier 1 data rate in RF/n (FC/bit)
+    Set Sub Carrier 1 data rate in RF (FC/bit)
 </ul>
 
 **SET SYNCBITS** <BITS>
